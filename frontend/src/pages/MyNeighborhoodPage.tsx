@@ -1,0 +1,111 @@
+import { Link } from 'react-router-dom'
+import {
+  feelingLabel,
+  useDeleteRecord,
+  useNeighborhood,
+  useRecords,
+} from '../features/my/api/myApi'
+import NeighborhoodGrid from '../features/my/components/NeighborhoodGrid'
+import { errorMessage } from '../shared/api/client'
+
+function Records() {
+  const { data } = useRecords()
+  const deleteRecord = useDeleteRecord()
+
+  const confirmDelete = (recordId: number) => {
+    if (window.confirm('이 기록을 지울까요? 지운 기록은 되돌릴 수 없어요.')) {
+      deleteRecord.mutate(recordId)
+    }
+  }
+
+  return (
+    <section className="section">
+      <h3 className="section-title">다녀온 기록 {data?.totalElements}</h3>
+      {deleteRecord.error && <p className="notice">{errorMessage(deleteRecord.error)}</p>}
+      {data?.items.length === 0 && <p className="course-desc">다녀온 코스에 짧은 느낌을 남겨 보세요.</p>}
+      {data?.items.map((record) => (
+        <div className="row-card" key={record.recordId}>
+          <h4>
+            {record.course.visible ? (
+              <Link to={`/courses/${record.course.courseId}`}>{record.course.name}</Link>
+            ) : (
+              record.course.name
+            )}
+          </h4>
+          <p>
+            {record.visitedOn} · {feelingLabel(record.feeling)}
+          </p>
+          {record.memo && <p>{record.memo}</p>}
+          <div className="row-actions">
+            <Link className="text-button" to={`/my/records/${record.recordId}/edit`} state={record}>
+              수정
+            </Link>
+            <button
+              type="button"
+              className="text-button"
+              disabled={deleteRecord.isPending}
+              onClick={() => confirmDelete(record.recordId)}
+            >
+              삭제
+            </button>
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+function MemberNeighborhood() {
+  const { data, isPending, error } = useNeighborhood()
+
+  return (
+    <div className="content">
+      {isPending && <p className="state">내 한 칸을 불러오고 있어요.</p>}
+      {error && <p className="state">{errorMessage(error)}</p>}
+      {data && (
+        <>
+          <div className="screen-intro">
+            <p className="small-label">
+              {data.grid.visitedRegionCount > 0
+                ? `동네 ${data.grid.visitedRegionCount}곳을 다녀왔어요`
+                : '아직 다녀온 동네가 없어요'}
+            </p>
+            <h2>{data.summary.topTagMessage ?? '첫 번째 칸을 채워 볼까요?'}</h2>
+            <p>
+              또 오고 싶어요 {data.summary.feelingCounts.WANT_AGAIN} · 좋았어요 {data.summary.feelingCounts.GOOD} ·
+              안 맞았어요 {data.summary.feelingCounts.NOT_FOR_ME}
+            </p>
+          </div>
+          {data.grid.regions.length > 0 ? (
+            <NeighborhoodGrid grid={data.grid} />
+          ) : (
+            <>
+              <p className="course-desc">산책을 다녀와 기록을 남기면 그 동네의 칸이 채워져요.</p>
+              <Link className="primary spaced-top" to="/">
+                첫 산책 찾기 <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          )}
+          <Records />
+        </>
+      )}
+    </div>
+  )
+}
+
+function MyNeighborhoodPage() {
+
+  return (
+    <>
+      <div className="brand-row">
+        <span className="brand">내 한 칸</span>
+        <Link to="/my/settings" className="back">
+            내 정보
+          </Link>
+      </div>
+      <MemberNeighborhood />
+    </>
+  )
+}
+
+export default MyNeighborhoodPage

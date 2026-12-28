@@ -1,0 +1,14 @@
+[
+  {
+    "folder": "backend",
+    "original": "https://github.com/dongne-hankan/backend",
+    "commit": "c5be73b65ad7fa583a8a6a95a9406bfe73612f23",
+    "commit_date": "2026-11-09"
+  },
+  {
+    "folder": "frontend",
+    "original": "https://github.com/dongne-hankan/frontend",
+    "commit": "37ea7a88eac09800bbae6132462aa379eb6c9e90",
+    "commit_date": "2026-11-08"
+  }
+]
