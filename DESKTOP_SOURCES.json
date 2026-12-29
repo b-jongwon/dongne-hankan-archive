@@ -1,0 +1,31 @@
+{
+  "id": "ACT-011",
+  "checked": "2026-12-29",
+  "upstream": [
+    {
+      "original": "https://github.com/dongne-hankan/backend",
+      "folder": "backend",
+      "commit": "c5be73b65ad7fa583a8a6a95a9406bfe73612f23",
+      "commit_date": "2026-11-09"
+    },
+    {
+      "original": "https://github.com/dongne-hankan/frontend",
+      "folder": "frontend",
+      "commit": "37ea7a88eac09800bbae6132462aa379eb6c9e90",
+      "commit_date": "2026-11-08"
+    },
+    {
+      "source": "desktop review",
+      "activity": "ACT-011",
+      "date": "2026-12-29",
+      "see": "DESKTOP_SOURCES.json"
+    }
+  ],
+  "files": {
+    "DESKTOP.md": "d65ad1171be210b47225e15121b67be9376e235ec6edfe49afc79c14d4fff3b3",
+    "PROJECT_HISTORY.md": "23049614d78049da3a1fb20c10b01e037e8f241c5848bc8d7adf582b0fc80f33",
+    "README.md": "f2b195fb0a85288742ee1de429c81b01f2018cc9550c08f3677f71abfeeeca0d",
+    "SOURCES.json": "b5656f92fa5540c616cd4379a6696c365871995bd1200829e460ce4b009d3d60"
+  },
+  "base_archive": "ab3f40b27ac9d218835e8403bd51ada997c7195d"
+}

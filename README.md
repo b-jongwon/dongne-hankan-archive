@@ -22,3 +22,12 @@
 
 - backend: included / snapshot — 135개
 - frontend: included / snapshot — 52개
+
+
+## 2026-12-29 · 개발 기록 보완
+[검증 결과와 보관 범위](DESKTOP.md) · [출처](DESKTOP_SOURCES.json)
+
+
+## 데스크톱에서 확인한 내용
+
+병합된 백엔드 작업은 저장소의 PR 2·4·5에 대응한다. 지역 추천을 유지한 채 생성 지연과 후보 검증을 따로 다뤘다. 산행 프로토타입은 개인 아이디어 검증 단계에서 별도 데모로 분리했다.

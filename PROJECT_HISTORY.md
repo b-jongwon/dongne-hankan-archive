@@ -31,3 +31,7 @@
 - 새 아카이브: [dongne-hankan-archive](https://github.com/b-jongwon/dongne-hankan-archive)
 - [dongne-hankan/backend](https://github.com/dongne-hankan/backend) → `backend/`, 기준 커밋 `c5be73b65ad7fa583a8a6a95a9406bfe73612f23` (2026-11-09)
 - [dongne-hankan/frontend](https://github.com/dongne-hankan/frontend) → `frontend/`, 기준 커밋 `37ea7a88eac09800bbae6132462aa379eb6c9e90` (2026-11-08)
+
+
+## 2026-12-29 · 추가 확인
+추천 이유의 생성이 실패하면 지역 추천을 유지한다. 중복 장소와 알 수 없는 장소는 제외하고, 정해둔 시간을 넘으면 끝 지점을 줄인다. 본인 공개 백엔드 PR 2·4·5를 참조한다.
